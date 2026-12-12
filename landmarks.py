@@ -2,6 +2,8 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
+from proportions import distance
+
 # Initialize facial landmark detection
 mp_face_mesh = mp.solutions.face_mesh
 
@@ -40,6 +42,46 @@ while cap.isOpened():
 
         for face_landmarks in results.multi_face_landmarks:
 
+            # Obtain frame dimensions
+            height, width, channels = frame.shape
+
+            # Extract facial reference points
+            forehead = face_landmarks.landmark[10]
+            chin = face_landmarks.landmark[152]
+            left_side = face_landmarks.landmark[234]
+            right_side = face_landmarks.landmark[454]
+
+            # Convert normalized coordinates to pixels
+            forehead_x = forehead.x * width
+            forehead_y = forehead.y * height
+
+            chin_x = chin.x * width
+            chin_y = chin.y * height
+
+            left_x = left_side.x * width
+            left_y = left_side.y * height
+
+            right_x = right_side.x * width
+            right_y = right_side.y * height
+
+            # Calculate facial length
+            face_length = distance(
+                forehead_x, forehead_y,
+                chin_x, chin_y
+            )
+
+            # Calculate facial width
+            face_width = distance(
+                left_x, left_y,
+                right_x, right_y
+            )
+
+            # Calculate facial ratio
+            if face_width > 0:
+                face_ratio = face_length / face_width
+                print(round(face_ratio, 3))
+
+            # Draw facial mesh
             mp_drawing.draw_landmarks(
                 image=frame,
                 landmark_list=face_landmarks,
@@ -56,4 +98,4 @@ while cap.isOpened():
 # Release resources
 cap.release()
 face_mesh.close()
-cv2.destroyAllWindows()(0)
+cv2.destroyAllWindows()
