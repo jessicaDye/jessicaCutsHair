@@ -54,6 +54,9 @@ while cap.isOpened():
             left_forehead = face_landmarks.landmark[103]
             right_forehead = face_landmarks.landmark[332]
 
+            left_jaw = face_landmarks.landmark[172]
+            right_jaw = face_landmarks.landmark[397]
+
             left_forehead_x = left_forehead.x * width
             left_forehead_y = left_forehead.y * height
 
@@ -74,7 +77,13 @@ while cap.isOpened():
             right_x = right_side.x * width
             right_y = right_side.y * height
 
+            left_jaw_x = left_jaw.x * width
+            left_jaw_y = left_jaw.y * height
+
+            right_jaw_x = right_jaw.x * width
+            right_jaw_y = right_jaw.y * height
              # Calculate facial length
+
             face_length = distance(
                 forehead_x, forehead_y,
                 chin_x, chin_y
@@ -92,6 +101,12 @@ while cap.isOpened():
                 right_forehead_x, right_forehead_y
             )
 
+            # Calculate jaw width
+            jaw_width = distance(
+                left_jaw_x, left_jaw_y,
+                right_jaw_x, right_jaw_y
+            )
+
             # Calculate and display the face ratio
             if face_width > 0:
                 face_ratio = face_length / face_width
@@ -105,9 +120,6 @@ while cap.isOpened():
                     (0, 255, 0),
                     2
                 )
-
-       
-        
 
             # Draw facial mesh
             mp_drawing.draw_landmarks(
@@ -139,6 +151,14 @@ while cap.isOpened():
                 (int(left_forehead_x), int(left_forehead_y)),
                 (int(right_forehead_x), int(right_forehead_y)),
                 (0, 165, 255),
+                2
+            )
+             # Draw jaw width
+            cv2.line(
+                frame,
+                (int(left_jaw_x), int(left_jaw_y)),
+                (int(right_jaw_x), int(right_jaw_y)),
+                (255, 0, 255),
                 2
             )
     # Display webcam image
