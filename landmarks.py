@@ -51,6 +51,15 @@ while cap.isOpened():
             chin = face_landmarks.landmark[152]
             left_side = face_landmarks.landmark[234]
             right_side = face_landmarks.landmark[454]
+            left_forehead = face_landmarks.landmark[103]
+            right_forehead = face_landmarks.landmark[332]
+
+            left_forehead_x = left_forehead.x * width
+            left_forehead_y = left_forehead.y * height
+
+            right_forehead_x = right_forehead.x * width
+            right_forehead_y = right_forehead.y * height
+
 
             # Convert normalized coordinates to pixels
             forehead_x = forehead.x * width
@@ -65,7 +74,7 @@ while cap.isOpened():
             right_x = right_side.x * width
             right_y = right_side.y * height
 
-            # Calculate facial length
+             # Calculate facial length
             face_length = distance(
                 forehead_x, forehead_y,
                 chin_x, chin_y
@@ -75,6 +84,12 @@ while cap.isOpened():
             face_width = distance(
                 left_x, left_y,
                 right_x, right_y
+            )
+
+            # Calculate forehead width
+            forehead_width = distance(
+                left_forehead_x, left_forehead_y,
+                right_forehead_x, right_forehead_y
             )
 
             # Calculate and display the face ratio
@@ -90,6 +105,9 @@ while cap.isOpened():
                     (0, 255, 0),
                     2
                 )
+
+       
+        
 
             # Draw facial mesh
             mp_drawing.draw_landmarks(
@@ -115,7 +133,14 @@ while cap.isOpened():
                 (255, 0, 0),
                 2
             )
-
+            # Draw forehead width
+            cv2.line(
+                frame,
+                (int(left_forehead_x), int(left_forehead_y)),
+                (int(right_forehead_x), int(right_forehead_y)),
+                (0, 165, 255),
+                2
+            )
     # Display webcam image
     cv2.imshow("Jessica Cuts Hair - Facial Landmarks", frame)
 
