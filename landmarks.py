@@ -1,3 +1,4 @@
+
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -76,16 +77,43 @@ while cap.isOpened():
                 right_x, right_y
             )
 
-            # Calculate facial ratio
+            # Calculate and display the face ratio
             if face_width > 0:
                 face_ratio = face_length / face_width
-                print(round(face_ratio, 3))
+
+                cv2.putText(
+                    frame,
+                    f"Face Ratio: {face_ratio:.3f}",
+                    (20, 40),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (0, 255, 0),
+                    2
+                )
 
             # Draw facial mesh
             mp_drawing.draw_landmarks(
                 image=frame,
                 landmark_list=face_landmarks,
                 connections=mp_face_mesh.FACEMESH_TESSELATION
+            )
+
+            # Draw facial length
+            cv2.line(
+                frame,
+                (int(forehead_x), int(forehead_y)),
+                (int(chin_x), int(chin_y)),
+                (0, 255, 0),
+                2
+            )
+
+            # Draw facial width
+            cv2.line(
+                frame,
+                (int(left_x), int(left_y)),
+                (int(right_x), int(right_y)),
+                (255, 0, 0),
+                2
             )
 
     # Display webcam image
