@@ -110,6 +110,8 @@ while cap.isOpened():
             # Calculate and display the face ratio
             if face_width > 0:
                 face_ratio = face_length / face_width
+                forehead_ratio = forehead_width / face_width
+                jaw_ratio = jaw_width / face_width
 
                 cv2.putText(
                     frame,
@@ -118,6 +120,28 @@ while cap.isOpened():
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.8,
                     (0, 255, 0),
+                    2
+                )
+
+                # Display forehead ratio
+                cv2.putText(
+                    frame,
+                    f"Forehead Ratio: {forehead_ratio:.3f}",
+                    (20, 75),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (0, 165, 255),
+                    2
+                )
+
+                # Display jaw ratio
+                cv2.putText(
+                    frame,
+                    f"Jaw Ratio: {jaw_ratio:.3f}",
+                    (20, 110),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (255, 0, 255),
                     2
                 )
 
