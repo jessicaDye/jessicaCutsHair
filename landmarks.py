@@ -4,6 +4,7 @@ import mediapipe as mp
 import numpy as np
 
 from proportions import distance
+from classifications import classify_face
 
 # Initialize facial landmark detection
 mp_face_mesh = mp.solutions.face_mesh
@@ -112,6 +113,12 @@ while cap.isOpened():
                 face_ratio = face_length / face_width
                 forehead_ratio = forehead_width / face_width
                 jaw_ratio = jaw_width / face_width
+                # Classify facial shape
+                face_shape = classify_face(
+                    face_ratio,
+                    forehead_ratio,
+                    jaw_ratio
+                )
 
                 cv2.putText(
                     frame,
@@ -145,6 +152,16 @@ while cap.isOpened():
                     2
                 )
 
+                # Display facial shape classification
+                cv2.putText(
+                    frame,
+                    f"Face Shape: {face_shape}",
+                    (20, 145),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (0, 255, 255),
+                    2
+                )
             # Draw facial mesh
             mp_drawing.draw_landmarks(
                 image=frame,
