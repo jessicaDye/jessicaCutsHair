@@ -7,6 +7,7 @@ from proportions import distance
 from classifications import classify_face
 
 from recommendations import recommend_hair
+from overlay import position_hair
 
 # Initialize facial landmark detection
 mp_face_mesh = mp.solutions.face_mesh
@@ -28,15 +29,19 @@ cap = cv2.VideoCapture(0)
 hair_length = "Long"
 style_index = 0
 
-
+# Load transparent hairstyle asset
+hair_image = cv2.imread(
+    "assets/hairstyles/sideSweptBangs.png",
+    cv2.IMREAD_UNCHANGED
+)
 
 # Main processing loop
 while cap.isOpened():
-
     ret, frame = cap.read()
 
     if not ret:
         break
+
 
     # Mirror the webcam image
     frame = cv2.flip(frame, 1)
@@ -91,6 +96,7 @@ while cap.isOpened():
 
             right_jaw_x = right_jaw.x * width
             right_jaw_y = right_jaw.y * height
+
              # Calculate facial length
 
             face_length = distance(
@@ -118,6 +124,18 @@ while cap.isOpened():
 
             # Calculate and display the face ratio
             if face_width > 0:
+
+                # Apply virtual hairstyle
+                if hair_image is not None:
+                    frame = position_hair(
+                        frame,
+                        hair_image,
+                        face_width,
+                        face_length,
+                        forehead_x,
+                        forehead_y
+                    )
+
                 face_ratio = face_length / face_width
                 forehead_ratio = forehead_width / face_width
                 jaw_ratio = jaw_width / face_width
