@@ -2,6 +2,7 @@
 import cv2
 import mediapipe as mp
 import numpy as np
+import pygame
 
 from proportions import distance
 from classifications import classify_face
@@ -34,7 +35,11 @@ hair_image = cv2.imread(
     "assets/hairstyles/sideSweptBangs.png",
     cv2.IMREAD_UNCHANGED
 )
-
+# Initialize background music
+pygame.mixer.init()
+pygame.mixer.music.load("assets/music/throwback.mp3")
+pygame.mixer.music.set_volume(0.3)
+pygame.mixer.music.play(-1)
 # Main processing loop
 while cap.isOpened():
     ret, frame = cap.read()
@@ -270,3 +275,7 @@ while cap.isOpened():
 cap.release()
 face_mesh.close()
 cv2.destroyAllWindows()
+
+# Stop background music
+pygame.mixer.music.stop()
+pygame.mixer.quit()
