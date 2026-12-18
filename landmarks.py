@@ -6,6 +6,8 @@ import numpy as np
 from proportions import distance
 from classifications import classify_face
 
+from recommendations import recommend_hair
+
 # Initialize facial landmark detection
 mp_face_mesh = mp.solutions.face_mesh
 
@@ -21,6 +23,12 @@ mp_drawing = mp.solutions.drawing_utils
 
 # Initialize webcam
 cap = cv2.VideoCapture(0)
+
+# Initialize hairstyle preferences
+hair_length = "Long"
+style_index = 0
+
+
 
 # Main processing loop
 while cap.isOpened():
@@ -119,6 +127,16 @@ while cap.isOpened():
                     forehead_ratio,
                     jaw_ratio
                 )
+                # Retrieve ranked hairstyle recommendations
+                recommended_styles = recommend_hair(
+                    face_shape,
+                    hair_length
+                )
+                if recommended_styles:
+                    style_index = style_index % len(recommended_styles)
+                    current_style = recommended_styles[style_index]
+                else:
+                    current_style = "No recommendation available"
 
                 cv2.putText(
                     frame,
@@ -160,6 +178,27 @@ while cap.isOpened():
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.8,
                     (0, 255, 255),
+                    2
+                )
+                 # Display selected hair length
+                cv2.putText(
+                    frame,
+                    f"Hair Length: {hair_length}",
+                    (20, 180),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (255, 255, 255),
+                    2
+                )
+
+                # Display recommended hairstyle
+                cv2.putText(
+                    frame,
+                    f"Recommended: {current_style}",
+                    (20, 215),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (255, 255, 0),
                     2
                 )
             # Draw facial mesh
